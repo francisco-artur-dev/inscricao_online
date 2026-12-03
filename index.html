@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-AO">
 <head> 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,31 +12,32 @@
 
   <h1>Cadastro do Aluno</h1>
 
-  <form name="cadastro_aluno" action="src/HTML/mensagem.html" method="get" enctype="multipart/form-data">
+  <form onsubmit="return false;">
+    <p role="status">Demonstração estática: este formulário não envia nem armazena dados ou documentos. Não introduza informação real.</p>
     <h3>Para se inscrever a uma vaga é necessário preencher todos os espaços abaixo:</h3>
 
     <label for="nome">Nome Completo:</label>
-    <input id="nome" name="nome" type="text" required size="30">
+    <input id="nome" type="text" required size="30">
     <br>
 
     <label for="data_nascimento">Data de Nascimento:</label>
-    <input id="data_nascimento" type="date" name="data_nascimento" required size="14">
+    <input id="data_nascimento" type="date" required size="14">
     <br>
 
     <label for="telefone">Telefone:</label>
-    <input id="telefone" type="tel" name="telefone" required size="9">
+    <input id="telefone" type="tel" required size="9">
     <label for="email">E-mail:</label>
-    <input id="email" type="email" name="email" required size="15">
+    <input id="email" type="email" required size="15">
     <br>
 
     <label for="provincia">Província:</label>
-    <input id="provincia" type="text" name="provincia" required size="10">
+    <input id="provincia" type="text" required size="10">
     <label for="municipio">Município:</label>
-    <input id="municipio" type="text" name="municipio" required size="10">
+    <input id="municipio" type="text" required size="10">
     <br>
 
     <label for="genero">Gênero:</label>
-    <select id="genero" name="genero" required>
+    <select id="genero" required>
       <option value="" disabled selected>Selecione o seu gênero</option>
       <option value="masculino">Masculino</option>
       <option value="feminino">Feminino</option>
@@ -46,7 +47,7 @@
     <br>
 
     <label for="curso">Curso:</label>
-    <select id="curso" name="curso" required>
+    <select id="curso" required>
       <option value="" disabled selected>Selecione um curso</option>
       <option>Engenharia Informática</option>
       <option>Engenharia Civil</option>
@@ -64,7 +65,7 @@
     <br>
 
     <label for="periodo">Período:</label>
-    <select id="periodo" name="periodo" required>
+    <select id="periodo" required>
       <option value="" disabled selected>Selecione um período</option>
       <option>Manhã</option>
       <option>Tarde</option>
@@ -74,20 +75,20 @@
     <br>
 
     <label for="informacoes_adicionais">Informações Adicionais:</label><br>
-    <textarea id="informacoes_adicionais" cols="30" rows="3" name="informacoes_adicionais" placeholder="Descrição (opcional)"></textarea>
+    <textarea id="informacoes_adicionais" cols="30" rows="3" placeholder="Descrição (opcional)"></textarea>
     <br>
 
     <label for="certificado">Certificado de Habilitação Literária (PDF):</label>
-    <input id="certificado" type="file" name="certificado" accept="application/pdf" required>
+    <input id="certificado" type="file" accept="application/pdf" required>
     <br>
 
     <label for="bilhete">Bilhete de Identidade (PDF):</label>
-    <input id="bilhete" type="file" name="bilhete" accept="application/pdf" required>
+    <input id="bilhete" type="file" accept="application/pdf" required>
     <br>
 
     <div id="botoes">
-      <input type="submit" name="botaoSalvar" value="Salvar">
-      <input type="reset" name="botaoLimpar" value="Limpar">
+      <input type="submit" value="Salvar">
+      <input type="reset" value="Limpar">
     </div>
   </form>
 
