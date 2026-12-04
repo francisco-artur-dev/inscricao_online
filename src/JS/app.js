@@ -3,6 +3,8 @@
   const feedback = document.getElementById("form-feedback");
   const confirmation = document.getElementById("confirmation");
   const editButton = document.getElementById("edit-form");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrollTo = (element, block) => element.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block });
   if (!form || !feedback || !confirmation || !editButton) return;
 
   const maxFileSize = 5 * 1024 * 1024;
@@ -56,7 +58,7 @@
     }
 
     confirmation.hidden = false;
-    confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    scrollTo(confirmation, "nearest");
   });
 
   form.addEventListener("reset", () => {
@@ -70,6 +72,6 @@
   editButton.addEventListener("click", () => {
     confirmation.hidden = true;
     document.getElementById("nome").focus();
-    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollTo(form, "start");
   });
 })();
