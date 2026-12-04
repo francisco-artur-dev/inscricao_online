@@ -1,49 +1,52 @@
 # Inscrição Online
 
-Projeto simples de formulário de inscrição online, feito com **HTML5** e **CSS3**, sem o uso de JavaScript. Ideal para fins educacionais ou como base para formulários em páginas estáticas.
+Demonstração interactiva de um formulário de inscrição académica, construída com **HTML5, CSS3 e JavaScript vanilla**.
 
-## 📋 Como usar
+## Ver a demonstração
 
-Abra o arquivo `index.html` no navegador para acessar o formulário de inscrição.
+Abre o ficheiro `index.html` no navegador ou visita o projecto publicado no GitHub Pages:
 
-Ou acesse pelo GitHub Pages:  
-👉 [`https://francisco-artur-dev.github.io/inscricao_online/`](https://francisco-artur-dev.github.io/inscricao_online/)
+https://francisco-artur-dev.github.io/inscricao_online/
 
+## Funcionalidades
 
-## 📁 Estrutura do projeto
+- Formulário organizado por etapas visuais: dados pessoais, escolha académica e documentação.
+- Validação dos campos obrigatórios e dos formatos de e-mail e telefone.
+- Selecção local de documentos PDF, com limite de 5 MB por ficheiro.
+- Resumo de confirmação apresentado no próprio navegador.
+- Layout responsivo para telemóveis, tablets e computadores.
+- Estados de foco, mensagens de validação e suporte a navegação por teclado.
 
-inscricao_online/
-├── index.html # Página principal com o formulário
-├── src/
-│ ├── CSS/
-│ │ └── estilos.css # Estilos do formulário
-│ └── HTML/
-│ └── mensagem.html # Página de agradecimento
-├── licenca/
-│ └── LICENSE # Arquivo de licença MIT
-└── README.md # Este arquivo
+## Privacidade e limites
 
+Este projecto é apenas uma demonstração frontend. **Não existe backend, base de dados nem submissão real de candidaturas.** Os dados e ficheiros não são transmitidos nem guardados; a validação acontece localmente no navegador. Não introduzas dados pessoais ou documentos reais.
 
-## 📸 Funcionalidades
+## Estrutura
 
-- Formulário com campos obrigatórios
-- Upload de documentos (PDF)
-- Estilização clara e acessível
-- Redirecionamento para página de confirmação (simulada)
+```
+index.html
+src/
+  CSS/
+    estilos.css
+    msg.css
+  JS/
+    app.js
+  HTML/
+    mensagem.html
+licenca/
+  LICENSE
+```
 
-## 🚫 Não utilizado
+## Tecnologias
 
-- ❌ JavaScript
-- ❌ Backend ou banco de dados
+- HTML5
+- CSS3
+- JavaScript (sem dependências externas)
 
-## 🧾 Licença
+## Licença
 
-Este projeto está licenciado sob os termos da **Licença MIT**.  
-Veja o arquivo [LICENSE](licenca/LICENSE) para mais detalhes.
+Licença MIT. Consulta `licenca/LICENSE`.
 
-------------
+---
 
-👨‍💻 Desenvolvido por **Eng. Francisco Artur Domingos**
-
-
-
+Desenvolvido por **Francisco Artur Domingos**.
