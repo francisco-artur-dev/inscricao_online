@@ -1,89 +1,75 @@
 (() => {
-  const form = document.querySelector("#enrollment-form");
-  const feedback = document.querySelector("#form-feedback");
-  const confirmation = document.querySelector("#confirmation");
-  const summary = document.querySelector("#summary");
-  const editButton = document.querySelector("#edit-form");
-  if (!form || !feedback || !confirmation || !summary || !editButton) return;
+  const form = document.getElementById("cadastro-aluno");
+  const feedback = document.getElementById("form-feedback");
+  const confirmation = document.getElementById("confirmation");
+  const editButton = document.getElementById("edit-form");
+  if (!form || !feedback || !confirmation || !editButton) return;
 
   const maxFileSize = 5 * 1024 * 1024;
-  const fileFields = [
-    { input: form.elements.certificado, label: "Certificado", name: "certificado-name" },
-    { input: form.elements.bilhete, label: "Bilhete de identidade", name: "bilhete-name" }
+  const documents = [
+    { input: document.getElementById("certificado"), label: "Certificado", output: "certificado-nome" },
+    { input: document.getElementById("bilhete"), label: "Bilhete de Identidade", output: "bilhete-nome" }
   ];
 
-  const isPdf = (file) => file && (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf"));
-  const addSummary = (label, value) => {
-    const item = document.createElement("div");
-    const term = document.createElement("dt");
-    const description = document.createElement("dd");
-    term.textContent = label;
-    description.textContent = value || "—";
-    item.append(term, description);
-    summary.append(item);
+  const isRealPdf = async (file) => {
+    if (!file || !file.name.toLowerCase().endsWith(".pdf") || file.size < 5) return false;
+    const header = await file.slice(0, 5).arrayBuffer();
+    return new TextDecoder().decode(header) === "%PDF-";
   };
 
-  fileFields.forEach(({ input, name }) => {
+  documents.forEach(({ input, output }) => {
     input.addEventListener("change", () => {
-      const output = document.getElementById(name);
       const file = input.files && input.files[0];
-      output.textContent = file ? file.name : "Nenhum ficheiro seleccionado";
+      document.getElementById(output).textContent = file ? file.name : "Nenhum ficheiro seleccionado";
       feedback.textContent = "";
+      confirmation.hidden = true;
     });
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     feedback.textContent = "";
     confirmation.hidden = true;
 
     if (!form.reportValidity()) return;
 
-    for (const { input, label } of fileFields) {
-      const file = input.files && input.files[0];
-      if (!file || !isPdf(file)) {
-        feedback.textContent = label + ": selecciona um ficheiro PDF válido.";
-        input.focus();
-        return;
-      }
-      if (file.size > maxFileSize) {
-        feedback.textContent = label + ": o ficheiro não pode ultrapassar 5 MB.";
-        input.focus();
-        return;
-      }
-    }
-
-    const birthDate = new Date(form.elements.data_nascimento.value + "T00:00:00");
-    if (birthDate > new Date()) {
+    const today = new Date();
+    const todayLocal = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+    const birthDate = document.getElementById("data_nascimento").value;
+    if (birthDate > todayLocal) {
       feedback.textContent = "A data de nascimento não pode estar no futuro.";
-      form.elements.data_nascimento.focus();
+      document.getElementById("data_nascimento").focus();
       return;
     }
 
-    summary.replaceChildren();
-    addSummary("Nome", form.elements.nome.value.trim());
-    addSummary("E-mail", form.elements.email.value.trim());
-    addSummary("Curso", form.elements.curso.value);
-    addSummary("Período", form.elements.periodo.value);
-    addSummary("Província / Município", form.elements.provincia.value.trim() + " / " + form.elements.municipio.value.trim());
-    addSummary("Certificado", form.elements.certificado.files[0].name);
-    addSummary("Bilhete de identidade", form.elements.bilhete.files[0].name);
+    for (const documentField of documents) {
+      const file = documentField.input.files && documentField.input.files[0];
+      if (!file || file.size > maxFileSize || !(await isRealPdf(file))) {
+        feedback.textContent = documentField.label + ": selecciona um PDF válido com tamanho máximo de 5 MB.";
+        documentField.input.focus();
+        return;
+      }
+    }
+
     confirmation.hidden = false;
-    confirmation.scrollIntoView({ behavior: "smooth", block: "start" });
+    confirmation.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
   form.addEventListener("reset", () => {
     feedback.textContent = "";
     confirmation.hidden = true;
-    summary.replaceChildren();
-    fileFields.forEach(({ name }) => {
-      document.getElementById(name).textContent = "Nenhum ficheiro seleccionado";
+    documents.forEach(({ output }) => {
+      document.getElementById(output).textContent = "Nenhum ficheiro seleccionado";
     });
   });
 
   editButton.addEventListener("click", () => {
     confirmation.hidden = true;
-    form.elements.nome.focus();
+    document.getElementById("nome").focus();
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 })();
